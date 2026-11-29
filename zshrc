@@ -148,10 +148,17 @@ if [ -e  /opt/homebrew/sbin ]; then
    addPath /opt/homebrew/sbin
 fi
 
+if [ -e  ${HOME}/.cargo/bin ]; then
+   addPath ${HOME}/.cargo/bin
+fi
+
 #needs addPath
 if [ -e ~/.shell_golang ]; then
 	. ~/.shell_golang
 fi
+
+
+
 
 precedeEtcPathsDfile /etc/paths.d/Homebrew
 insertPath .

@@ -222,5 +222,7 @@ if [ -e  /opt/homebrew/bin/python3 ]; then
   fi
 fi
 
-
+if [ -e  ${HOME}/.cargo/bin ]; then
+   addPath ${HOME}/.cargo/bin
+fi
 
