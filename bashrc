@@ -222,7 +222,7 @@ if [ -e  /opt/homebrew/bin/python3 ]; then
   fi
 fi
 
+# . "$HOME/.cargo/env" # replaced by: below
 if [ -e  ${HOME}/.cargo/bin ]; then
    addPath ${HOME}/.cargo/bin
 fi
-
