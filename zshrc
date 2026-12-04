@@ -172,7 +172,10 @@ source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.iterm2_shell_integration.zsh
 #export ZSH_AUTOSUGGEST_USE_ASYNC=1  #hopefully not rogue zsh processes anymore
 
-eval "$(/Users/wolberm/.local/bin/mise activate zsh)"
+
+if [ -e ${HOME}/.local/bin/mise ]; then
+   eval "$(${HOME}/.local/bin/mise activate zsh)"
+fi
 
 [[ ":$PATH:" != *":$HOME/.config/kaku/zsh/bin:"* ]] && export PATH="$HOME/.config/kaku/zsh/bin:$PATH" # Kaku PATH Integration
 [[ -f "$HOME/.config/kaku/zsh/kaku.zsh" ]] && source "$HOME/.config/kaku/zsh/kaku.zsh" # Kaku Shell Integration
