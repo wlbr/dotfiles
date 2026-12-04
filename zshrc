@@ -2,6 +2,8 @@ source "${HOME}/.zgenom/zgenom.zsh"
 # if the init script doesn't exist
 #to install zgenom: git clone https://github.com/jandamm/zgenom.git "${HOME}/.zgenom"
 
+setopt HUP 
+
 zgenom autoupdate
 
 if ! zgenom saved; then
@@ -169,3 +171,7 @@ source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 #install iterm2 integration: curl -L https://iterm2.com/shell_integration/zsh -o ~/.iterm2_shell_integration.zsh
 source ~/.iterm2_shell_integration.zsh
 
+eval "$(/Users/wolberm/.local/bin/mise activate zsh)"
+
+[[ ":$PATH:" != *":$HOME/.config/kaku/zsh/bin:"* ]] && export PATH="$HOME/.config/kaku/zsh/bin:$PATH" # Kaku PATH Integration
+[[ -f "$HOME/.config/kaku/zsh/kaku.zsh" ]] && source "$HOME/.config/kaku/zsh/kaku.zsh" # Kaku Shell Integration
