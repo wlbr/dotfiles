@@ -63,7 +63,7 @@ config.color_scheme = 'Kaku Dark'
 --
 -- 1) Font family and size (default: JetBrains Mono, size auto 15/17)
 -- config.font = wezterm.font('Menlo')
--- config.font_size = 13.0
+-- config.font_size = 16.0
 -- config.line_height = 1.1  -- default 1.28; use 1.0-1.1 if QR codes or TUI charts look stretched
 --
 -- 2) Color scheme (a fixed scheme disables light/dark auto switching)
@@ -83,7 +83,7 @@ config.color_scheme = 'Kaku Dark'
 -- config.window_close_confirmation = 'NeverPrompt'   -- default 'SmartPrompt'
 --
 -- 6) Default shell/program (default: your login shell)
--- config.default_prog = { '/opt/homebrew/bin/zsh', '-l' }
+-- config.default_prog = { '/opt/homebrew/bin/fish', '-l' }
 --
 -- 7) Cursor and scrollback
 -- config.default_cursor_style = 'SteadyBlock'        -- default 'BlinkingBar'
@@ -93,7 +93,7 @@ config.color_scheme = 'Kaku Dark'
 --
 -- 8) Tab bar
 -- config.tab_bar_at_bottom = false                   -- default true
--- config.hide_tab_bar_if_only_one_tab = true        -- default true
+-- config.hide_tab_bar_if_only_one_tab = false        -- default true
 -- config.tab_title_show_basename_only = true
 -- config.tab_title_show_foreground_process = true    -- show "dirname·codex" while commands run
 --
@@ -122,20 +122,58 @@ config.color_scheme = 'Kaku Dark'
 -- AI assistant settings (provider, model, API key) live in
 -- ~/.config/kaku/assistant.toml, not in this file.
 
-config.font_size = 12
-config.line_height = 1.1
-config.copy_on_select = false
-config.window_background_opacity = 0.7  
-config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
-config.tab_inherit_working_directory = true
 config.tab_bar_at_bottom = false
-config.hide_tab_bar_if_only_one_tab = true  
+config.hide_tab_bar_if_only_one_tab = true
+config.use_fancy_tab_bar = true
+config.show_tab_index_in_tab_bar = true
+config.window_decorations = "TITLE|RESIZE"
+--config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
+config.window_background_opacity = 0.5
+config.color_scheme = 'Pure Black'
+config.copy_on_select = false
+
+
+config.default_cursor_style = 'SteadyBlock'
+config.font_size = 13
+config.line_height = 1.1
 config.native_macos_fullscreen_mode = true
-config.default_cursor_style = 'SteadyBlock' 
-config.file_link_editor = 'code'
-config.default_prog = { '/opt/homebrew/bin/zsh', '-l' }
-config.window_close_confirmation = 'NeverPrompt'
-config.copy_strip_leading_whitespace = true
-config.quit_when_all_windows_are_closed  = true
+
+config.macos_global_hotkey_mode = 'Ordinary'
+config.macos_global_hotkey = nil
+
+config.restore_previous_session = false
+config.window_inherit_working_directory = true   -- new windows
+config.tab_inherit_working_directory = true       -- new tabs
+config.split_pane_inherit_working_directory = false -- new splits
+
+config.inactive_pane_hsb = {
+  hue = 0.95,
+  saturation = 1.0,
+  brightness = 0.5
+}
+
+-- Ensure the app terminates when all windows are closed
+config.quit_when_all_windows_are_closed = true
+
+-- Override Cmd + W so the last tab closes the window/app instead of hiding it
+table.insert(config.keys, {
+  key = 'w',
+  mods = 'CMD',
+  action = wezterm.action_callback(function(window, pane)
+    local tab = window:active_tab()
+    local panes = tab:panes()
+    local tabs = window:mux_window():tabs()
+
+    if #panes > 1 then
+      window:perform_action(wezterm.action.CloseCurrentPane { confirm = false }, pane)
+    elseif #tabs > 1 then
+      window:perform_action(wezterm.action.CloseCurrentTab { confirm = false }, pane)
+    else
+      window:perform_action(wezterm.action.QuitApplication, pane)
+    end
+  end),
+})
+
+
 
 return config
