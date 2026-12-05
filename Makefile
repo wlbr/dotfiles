@@ -28,6 +28,7 @@ link:
 	@for dfile in $(dfiles); do
 		ln -s  $(wd)$$dfile ~/.$$dfile;
 	done
+	ln -s $(wd)kaku.lua ~/.config/kaku/kaku.lua
 
 move:
 	mkdir -p bak/$(timestamp)
