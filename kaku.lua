@@ -155,6 +155,8 @@ config.inactive_pane_hsb = {
 -- Ensure the app terminates when all windows are closed
 config.quit_when_all_windows_are_closed = true
 
+
+
 -- Override Cmd + W so the last tab closes the window/app instead of hiding it
 table.insert(config.keys, {
   key = 'w',
@@ -163,17 +165,21 @@ table.insert(config.keys, {
     local tab = window:active_tab()
     local panes = tab:panes()
     local tabs = window:mux_window():tabs()
+    local windows = wezterm.mux.all_windows() -- Alle Fenster abfragen
 
     if #panes > 1 then
       window:perform_action(wezterm.action.CloseCurrentPane { confirm = false }, pane)
     elseif #tabs > 1 then
       window:perform_action(wezterm.action.CloseCurrentTab { confirm = false }, pane)
+    elseif #windows > 1 then
+      -- Nur dieses letzte Tab/Fenster schließen, andere Fenster behalten
+      window:perform_action(wezterm.action.CloseCurrentTab { confirm = false }, pane)
     else
+      -- Wirklich das letzte Fenster: App beenden
       window:perform_action(wezterm.action.QuitApplication, pane)
     end
   end),
 })
-
 
 
 return config
